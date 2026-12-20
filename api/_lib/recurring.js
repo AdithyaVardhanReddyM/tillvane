@@ -32,8 +32,14 @@ export function nextIssueDate(start, frequency, from) {
   return iso(d);
 }
 
+// The customer's VAT id as printed on every invoice the schedule creates.
+function customerVatId(client) {
+  return client.vatNumber.replace(/\s+/g, '').toUpperCase();
+}
+
 export function previewSchedule({ start, frequency }, lines, client, seller) {
   if (!FREQUENCIES.includes(frequency)) throw new RangeError(`frequency must be one of ${FREQUENCIES.join(', ')}`);
+  const vatId = customerVatId(client);
   const t = totals(lines, client, seller);
-  return issueDates(start, frequency).map((date) => ({ date, ...t }));
+  return issueDates(start, frequency).map((date) => ({ date, ...t, customerVatNumber: vatId }));
 }
