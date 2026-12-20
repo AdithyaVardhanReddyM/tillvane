@@ -13,6 +13,11 @@ export default function handler(req, res) {
   if (!seller || !client || !Array.isArray(lines)) {
     return res.status(400).json({ error: 'seller, client and lines are required' });
   }
-  const result = totals(lines, client, seller);
-  return res.status(200).json({ currency: seller.currency, ...result });
+  try {
+    const result = totals(lines, client, seller);
+    return res.status(200).json({ currency: seller.currency, ...result });
+  } catch (err) {
+    console.error('invoice preview failed', err);
+    return res.status(500).json({ error: 'Could not calculate the invoice totals', detail: `${err.name}: ${err.message}` });
+  }
 }
