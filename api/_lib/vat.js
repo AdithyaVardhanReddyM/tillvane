@@ -8,6 +8,7 @@ const STANDARD = { GB: 0.2 };
 export const REVERSE_CHARGE_NOTE = 'Reverse charge: the customer accounts for VAT (Article 196, Council Directive 2006/112/EC).';
 
 export function normaliseVatNumber(vatNumber) {
+  if (!vatNumber) return null; // UK sole traders and small clients often have no VAT number
   return vatNumber.replace(/\s+/g, '').toUpperCase();
 }
 
