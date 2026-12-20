@@ -1,5 +1,5 @@
 // Recurring invoices: the dates a schedule issues on, and the invoices it will create.
-import { totals } from './vat.js';
+import { normaliseVatNumber, totals } from './vat.js';
 
 export const FREQUENCIES = ['weekly', 'monthly', 'quarterly'];
 
@@ -34,7 +34,7 @@ export function nextIssueDate(start, frequency, from) {
 
 // The customer's VAT id as printed on every invoice the schedule creates.
 function customerVatId(client) {
-  return client.vatNumber.replace(/\s+/g, '').toUpperCase();
+  return normaliseVatNumber(client.vatNumber);
 }
 
 export function previewSchedule({ start, frequency }, lines, client, seller) {
