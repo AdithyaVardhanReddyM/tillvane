@@ -108,3 +108,4 @@ label { display: grid; gap: 6px; font-weight: 600; font-size: 13px; color: var(-
   .nav { grid-auto-flow: column; overflow-x: auto; } .side-foot { display: none; } .main { padding: 20px; }
   .stats, .grid-2, .plans { grid-template-columns: 1fr; }
 }
+.small-btn { padding: 5px 12px; font-size: 13px; }

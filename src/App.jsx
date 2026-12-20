@@ -8,6 +8,8 @@ import InvoiceDetail from './pages/InvoiceDetail.jsx';
 import NewInvoice from './pages/NewInvoice.jsx';
 import Clients from './pages/Clients.jsx';
 import Settings from './pages/Settings.jsx';
+import Recurring from './pages/Recurring.jsx';
+import MakeRecurring from './pages/MakeRecurring.jsx';
 
 function RequireAuth({ children }) {
   const { user } = useAuth();
@@ -25,6 +27,8 @@ export default function App() {
         <Route path="/invoices" element={<Invoices />} />
         <Route path="/invoices/new" element={<NewInvoice />} />
         <Route path="/invoices/:id" element={<InvoiceDetail />} />
+        <Route path="/invoices/:id/recurring" element={<MakeRecurring />} />
+        <Route path="/recurring" element={<Recurring />} />
         <Route path="/clients" element={<Clients />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />
