@@ -6,7 +6,7 @@ import { countryNames, date, money } from '../lib/format.js';
 import { useTotals } from '../lib/useTotals.js';
 import Status from '../components/Status.jsx';
 import Totals from '../components/Totals.jsx';
-import { Download, Mail } from '../components/Icons.jsx';
+import { Download, Mail, Repeat } from '../components/Icons.jsx';
 
 export default function InvoiceDetail() {
   const { id } = useParams();
@@ -34,6 +34,7 @@ export default function InvoiceDetail() {
         <div><h1>{inv.id} <Status value={inv.status} /></h1><p className="muted">{client.name} · issued {date(inv.issued)} · due {date(inv.due)}</p></div>
         <div className="actions">
           <button className="btn" onClick={() => flash(`${inv.id}.pdf downloaded`)}><Download />PDF</button>
+          <Link className="btn" to={`/invoices/${inv.id}/recurring`}><Repeat />Make recurring</Link>
           {inv.status !== 'Paid' && <button className="btn" onClick={markPaid}>Mark as paid</button>}
           <button className="btn primary" onClick={() => setSending(true)}><Mail />Send invoice</button>
         </div>
